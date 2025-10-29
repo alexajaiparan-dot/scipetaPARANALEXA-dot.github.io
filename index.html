@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Beneath the Glass Sea - Presentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap');
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: 'Cinzel Decorative', cursive;
+    color: #e9fbff;
+    overflow: hidden;
+    background: url('https://i.pinimg.com/1200x/a0/3e/2f/a03e2f08994c5a37fb4d2ee027b36d6b.jpg') center/cover no-repeat;
+  }
+
+  /* Loading */
+  .loading-screen{
+    position:fixed; inset:0;
+    background: url('https://i.pinimg.com/1200x/ad/21/5d/ad215d1a9ecb7ff67787ed370296919c.jpg') center/cover no-repeat;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    z-index:200; animation: hideLoading 1s ease 4s forwards;
+  }
+  .loading-text{
+    color:#b8eaff; text-shadow:0 0 15px #53c6ff; font-size:2.4rem; letter-spacing:1px;
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+  @keyframes hideLoading{to{opacity:0;visibility:hidden}}
+
+  /* Intro */
+  #intro{
+    position:fixed; inset:0;
+    background: url('https://i.pinimg.com/1200x/20/9f/46/209f460dac9546ab458e15921fe3e10c.jpg') center/cover no-repeat;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    z-index:150; opacity:0; animation: showIntro 0.01s forwards 4.1s;
+  }
+  @keyframes showIntro{ to{ opacity:1 } }
+
+  .title{
+    font-size:3.6rem;
+    color:#d8f6ff;
+    text-shadow:0 0 30px #3ecbff, 0 0 60px #1a85a9;
+    margin-bottom:48px;
+  }
+  .menu{ display:flex; flex-direction:column; gap:12px; align-items:center; }
+  .menu button{
+    background:transparent; border:none; color:#b8eaff; font-size:1.3rem; cursor:pointer;
+    padding:8px 18px; border-radius:8px; position:relative; transition:all .2s;
+  }
+  .menu button::before, .menu button::after{
+    content:"⇢"; opacity:0; position:absolute; transition:all .2s; color:#9fe8ff;
+  }
+  .menu button::before{ left:-32px }
+  .menu button::after{ right:-32px; transform:rotate(180deg) }
+  .menu button:hover{ color:#83e5ff; text-shadow:0 0 10px #00c8ff }
+  .menu button:hover::before, .menu button:hover::after{ opacity:1; transform: scale(1.05) }
+
+  /* Slides */
+  .slide {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    z-index: 10;
+  }
+  .slide.active { display:flex; }
+
+  .panel {
+    width: 82%;
+    max-width: 1200px;
+    display:flex;
+    gap:36px;
+    align-items:center;
+    background: rgba(0,14,28,0.45);
+    padding:28px;
+    border-radius:16px;
+    border: 1.5px solid rgba(110,220,255,0.15);
+    box-shadow: 0 8px 30px rgba(10,30,50,0.6);
+    backdrop-filter: blur(6px);
+  }
+
+  .panel img{
+    width: 35%;
+    max-width: 420px;
+    border-radius:14px;
+    box-shadow: 0 8px 30px rgba(20,90,140,0.25);
+    object-fit:cover;
+  }
+
+  .panel .text {
+    width: 65%;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #e8fbff;
+    background: rgba(0,16,30,0.28);
+    padding:22px 26px;
+    border-radius:12px;
+    border:1px solid rgba(120,220,255,0.06);
+  }
+
+  .panel .text h2{
+    color:#bfeeff;
+    margin-bottom:10px;
+    font-size:1.6rem;
+    text-shadow:0 0 10px rgba(80,200,255,0.22);
+  }
+
+  /* Controls */
+  .controls{
+    position: fixed;
+    bottom: 28px;
+    right: 40px;
+    display:flex;
+    gap:12px;
+    z-index:30;
+  }
+  .controls button{
+    background: rgba(10,30,50,0.65);
+    border: 1px solid #66d2ff;
+    color: #dff9ff;
+    padding:10px 16px;
+    border-radius:10px;
+    font-size:1rem;
+    cursor:pointer;
+    transition: background .18s, transform .12s;
+  }
+  .controls button:hover{ background:#54cfff; color:#001020; transform: translateY(-2px) }
+
+  @media (max-width:900px){
+    .panel{ flex-direction:column; padding:18px; width:92% }
+    .panel img{ width: 80%; max-width:600px }
+    .panel .text{ width:100%; font-size:1rem }
+    .controls{ right:18px; left:18px; justify-content:center }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Loading -->
+  <div class="loading-screen" id="loading">
+    <div class="loading-text">Diving Deeper...</div>
+  </div>
+
+  <!-- Intro -->
+  <div id="intro">
+    <div class="title">Beneath the Glass Sea</div>
+    <div class="menu">
+      <button id="enterBtn">Enter</button>
+      <button id="creditsBtn">Credits</button>
+      <button id="profilesBtn">Profiles</button>
+      <button id="aboutBtn">About</button>
+      <button id="exitBtn">Exit</button>
+    </div>
+  </div>
+
+  <!-- Slides -->
+  <section class="slide" id="slide1">
+    <div class="panel">
+      <img src="https://i.pinimg.com/736x/21/cc/34/21cc34ca0f842ca749ff87ae70ab7733.jpg">
+      <div class="text"><h2>Introduction</h2>
+        <p>Beneath the surface of the vast ocean lies a delicate web of life known as the food chain. Every organism, from the smallest plankton to the mightiest predator, plays an essential role in keeping this underwater world balanced. Energy flows through these connections — as tiny creatures are eaten by larger ones — forming an endless cycle of survival that sustains the life of the sea.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide2">
+    <div class="panel">
+      <img src="https://i.pinimg.com/736x/3f/bc/ca/3fbcca3ebeabd5cae23e8bd6334ffaaa.jpg">
+      <div class="text"><h2>Producers: Life's Foundation</h2>
+        <p>At the base of the marine food chain are the producers — microscopic phytoplankton and larger seaweeds. Using sunlight and photosynthesis, these organisms convert light into chemical energy and produce oxygen. They are the primary source of nourishment for countless marine animals and form the essential foundation that supports the entire ocean ecosystem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide3">
+    <div class="panel">
+      <img src="https://i.pinimg.com/1200x/62/c5/58/62c558134dde8c470bcd9980cf57d60f.jpg">
+      <div class="text"><h2>Primary Consumers</h2>
+        <p>Tiny animals such as zooplankton and small fish feed directly on producers. Zooplankton graze on phytoplankton, and small schooling fish consume both zooplankton and algae. These primary consumers transfer the energy produced by plants up the chain, serving as crucial prey for larger species and keeping nutrient cycles moving through the sea.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide4">
+    <div class="panel">
+      <img src="https://i.pinimg.com/1200x/f3/c7/f3/f3c7f305afeb372e88ae1be9fb4ce216.jpg">
+      <div class="text"><h2>Secondary & Tertiary Consumers</h2>
+        <p>Larger predators — from tuna and large reef fish to sharks and marine mammals — occupy higher trophic levels. They prey on smaller fish and invertebrates, concentrating energy into fewer individuals. These predators help regulate populations below them and maintain balance; their presence shapes the structure and health of marine communities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide5">
+    <div class="panel">
+      <img src="https://i.pinimg.com/1200x/9e/1b/1c/9e1b1cfd89d29c93c9c23be563a0127e.jpg">
+      <div class="text"><h2>Food Chain & Pyramid</h2>
+        <p>The ocean food chain stacks into a pyramid: abundant producers at the base, fewer primary consumers above them, and progressively rarer large predators at the top. Human impacts — overfishing, pollution, and climate change — can weaken any layer and cause cascading effects. Protecting producers and consumers alike is essential to preserve the balance and resilience of the marine food web.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide6">
+    <div class="panel">
+      <img src="https://i.pinimg.com/1200x/89/d2/cd/89d2cd570c71836a2e97260b0ceb1f8c.jpg">
+      <div class="text"><h2>Final Message</h2>
+        <p>I know this might be a late pass — it's because coding is so hard huhu! I actually started this right around before exam started, so I hope you understand this performance task is "basic".</p>
+        <p>Thank you for watching!<br><br>Made by: <strong>Alexa Jai S. Paran</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button id="backBtn">← Back</button>
+    <button id="nextBtn">Next →</button>
+  </div>
+
+<script>
+  setTimeout(()=>{document.getElementById('loading').style.display='none';},4200);
+  const TOTAL=6;let current=0;
+  function showSlide(i){
+    document.getElementById('intro').style.display='none';
+    for(let s=1;s<=TOTAL;s++)document.getElementById('slide'+s).classList.remove('active');
+    document.getElementById('slide'+i).classList.add('active');current=i;updateControls();
+  }
+  function updateControls(){
+    backBtn.disabled=current<=1;
+    nextBtn.textContent=current>=TOTAL?'Finish':'Next →';
+  }
+  enterBtn.onclick=()=>showSlide(1);
+  backBtn.onclick=()=>{if(current>1)showSlide(current-1)};
+  nextBtn.onclick=()=>{
+    if(current<TOTAL)showSlide(current+1);
+    else{for(let s=1;s<=TOTAL;s++)document.getElementById('slide'+s).classList.remove('active');
+      document.getElementById('intro').style.display='flex';current=0;updateControls();}
+  };
+  updateControls();
+</script>
+</body>
+</html>
